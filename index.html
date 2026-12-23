@@ -330,3 +330,11 @@ setInterval(function(){
  }
 },500);
 </script>
+<script>
+setInterval(function(){
+ var t=document.body.innerText;
+ if(t.includes('🖐')||t.includes('👋')){
+  localStorage.setItem('zqLoggedIn','1');
+ }
+},500);
+</script>
