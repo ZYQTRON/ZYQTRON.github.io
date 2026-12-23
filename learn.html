@@ -173,3 +173,14 @@ if(!loggedIn()){
  document.body.style.overflow='auto';
 },100);
 </script>
+<script>
+setTimeout(function(){
+ var keys=[];
+ for(var i=0;i<localStorage.length;i++)keys.push('L: '+localStorage.key(i));
+ for(var j=0;j<sessionStorage.length;j++)keys.push('S: '+sessionStorage.key(j));
+ var d=document.createElement('div');
+ d.style.cssText='position:fixed;inset:0;background:#fff;z-index:9999999;padding:20px;font-family:Arial;overflow:auto';
+ d.innerHTML='<h2>Login Keys Check</h2><p>'+(keys.length?keys.join('<br>'):'Koi key nahi mili')+'</p>';
+ document.body.appendChild(d);
+},1000);
+</script>
