@@ -320,3 +320,13 @@ onAuthStateChanged(auth,function(u){
  if(!u){['cmd','tut'].forEach(function(id){var s=document.getElementById(id);if(s)s.style.display='none'});}
 });
 </script>
+<script>
+setInterval(function(){
+ var t=document.body.innerText;
+ if(t.includes('👋')){
+  localStorage.setItem('zqLoggedIn','1');
+ }else if(t.includes('Login')||t.includes('Sign In')){
+  localStorage.removeItem('zqLoggedIn');
+ }
+},500);
+</script>
