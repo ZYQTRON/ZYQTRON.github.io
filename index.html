@@ -1,31 +1,51 @@
 <!DOCTYPE html>
-<html>
-<head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ZYQTRON</title>
+<html><head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZYQTRON - Learn Linux</title>
 <style>
-body{margin:0;font-family:Arial;background:#e8f3f1;color:#111}
-.top{background:#ffcc00;padding:18px;font-weight:bold}
-.badge{background:#2e5b00;color:#d8ff00;padding:8px 14px;border-radius:20px}
-.nav{background:white;padding:20px;font-size:32px;font-weight:bold;display:flex;justify-content:space-between}
-.nav span{font-size:16px}
-.main{text-align:center;padding:45px 22px}
-h1{font-size:48px;line-height:1.1}
-p{font-size:21px;line-height:1.5;color:#333}
-button{background:#007bff;color:white;border:0;padding:20px 45px;font-size:20px;font-weight:bold;width:85%}
-.card{background:#9fc9bb;margin:25px;padding:35px;border-radius:12px;color:white}
-.card h2{font-size:36px}
-</style>
-</head>
-<body>
-<div class="top"><span class="badge">Limited Offer</span><br><br>Get website + email free with your domain</div>
-<div class="nav">zyqtron•com <span>MENU</span></div>
-<div class="main">
-<h1>Create a beautiful website for any device.</h1>
-<p>Quickly create a professional website that looks stunning on desktops, tablets and even mobile devices.</p>
-<button>Start For Free</button>
-<p>No credit card required.</p>
-<div class="card"><h2>ZYQTRON</h2><p style="color:white">Grow Good Vibes</p></div>
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#fff;color:#071633}
+.wrap{max-width:480px;margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;padding:12px 14px}
+.logo{font-size:27px;font-weight:900;font-style:italic}.logo span{color:#0066ff}
+.logo small{display:block;font-size:11px;font-style:normal}
+.android{border:2px solid #cfe8ff;background:#eef7ff;border-radius:30px;padding:8px 11px;font-weight:bold;font-size:14px}
+.menu{font-size:26px;border:2px solid #dbeafe;border-radius:12px;padding:1px 11px}
+.hero{background:linear-gradient(#dff2ff,#fff);text-align:center;padding:28px 10px 10px}
+.hero .big{font-size:105px;line-height:1}
+.terminal{background:#071633;color:#4ade80;border-radius:16px;margin:16px;padding:18px;text-align:left;font-family:monospace;font-size:17px;line-height:1.6}
+.login{display:block;margin:20px auto 6px;background:#e30613;color:#fff;border:0;border-radius:40px;padding:15px 58px;font-size:27px;font-weight:bold}
+h1{text-align:center;font-size:46px;line-height:1.05;margin:14px 10px 8px}h1 span{color:#0066ff;font-style:italic}
+.sub{text-align:center;font-size:19px;color:#334155;padding:0 28px;line-height:1.4}.sub b{color:#0066ff}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:20px 16px}
+.card{border:2px solid #dbeafe;background:#f5faff;border-radius:20px;padding:18px 14px;position:relative}
+.icon{font-size:46px}.card h3{font-size:20px;margin:10px 0 6px}.card p{color:#475569;margin:0}
+.arrow{position:absolute;right:10px;top:45%;background:#0066ff;color:#fff;border-radius:50%;width:34px;height:34px;text-align:center;line-height:34px;font-weight:bold}
+.features{display:flex;justify-content:space-around;text-align:center;background:#f5faff;border-radius:20px;margin:4px 16px;padding:18px 6px;font-size:13px}
+.features b{display:block;font-size:15px;margin:5px 0}
+footer{text-align:center;padding:24px 10px;font-weight:bold}
+</style></head>
+<body><div class="wrap">
+<header><div class="logo"><span>Z</span> ZYQ<span>TRON</span><small>Learn • Practice • Master</small></div>
+<div class="android">🤖 Android Only</div><div class="menu">☰</div></header>
+
+<div class="hero"><div class="big">🐧📱</div>
+<div class="terminal">$ whoami<br>zyqtron<br>$ learn linux<br>Start your journey...</div></div>
+
+<button class="login" onclick="alert('Login feature jald aa raha hai bhai 😎')">➜ Login</button>
+<h1>Start Your<br><span>Linux Journey</span></h1>
+<p class="sub">Learn Linux commands and Termux basics with <b>ZYQTRON</b>.</p>
+
+<section class="cards">
+<div class="card"><div class="icon">⬛&gt;_</div><h3>Beginner Tutorials</h3><p>Step by step learning</p><div class="arrow">›</div></div>
+<div class="card"><div class="icon">🐧</div><h3>Linux Basic Commands</h3><p>Master essential commands</p><div class="arrow">›</div></div>
+</section>
+
+<section class="features">
+<div>🛡️<b>Android Focused</b>Only Android Phones</div>
+<div>⚡<b>Fast Learning</b>Learn Quickly</div>
+<div>🚀<b>Build Your Skills</b>Be a Pro</div>
+</section>
+<footer>© 2026 ZYQTRON | Learn Linux. Grow Stronger. 💙</footer>
 </div>
-</body>
-</html>
+<script>if(/iPhone|iPad|iPod/.test(navigator.userAgent)){document.body.innerHTML='<h1 style="text-align:center;margin-top:120px">❌ Only for Android</h1>'}</script>
+</body></html>
