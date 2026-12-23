@@ -318,5 +318,28 @@ const auth=getAuth(initializeApp({apiKey:"AIzaSyDBgAbEz4V7GkGm6HZ_eaoTvWTkcBhXip
 onAuthStateChanged(auth,function(u){
  window.zqLogged=!!u;
  if(!u){['cmd','tut'].forEach(function(id){var s=document.getElementById(id);if(s)s.style.display='none'});}
-});
+});<script>
+setInterval(function(){
+ var map={
+ 'Linux seekho, step by step':'Learn Linux, step by step',
+ '🔒 Pehle Login Karo':'🔒 Login Required',
+ 'Bina login kiye koi command ya topic nahi dikhega.':'No commands or topics are visible without login.',
+ 'Bina login kiye Beginner Tutorials aur Linux Commands nahi milenge.':'Beginner Tutorials and Linux Commands are available only after login.',
+ 'I Agree, Open Karo':'I Agree, Continue',
+ 'Ek second ruko':'Please wait a moment',
+ '🔒 Checking Login...':'🔒 Checking Login...'
+ };
+ document.querySelectorAll('h1,h2,p,button,div').forEach(function(e){
+  if(e.children.length===0&&map[e.textContent.trim()])e.textContent=map[e.textContent.trim()];
+  if(e.innerHTML&&e.innerHTML.includes('Ye content sirf seekhne')){
+   e.innerHTML='<b>Only for Educational Purpose</b><br><br>This content is only for learning and understanding the security of your own system or lab. Using it on another person\'s system, account or website without permission is wrong and illegal.';
+  }
+  var oc=e.getAttribute&&e.getAttribute('onclick');
+  if(oc&&oc.includes('Privacy Policy:')){
+   e.setAttribute('onclick',"alert('Privacy Policy: ZYQTRON uses your name and email only for login. We cannot see your password.')");
+  }
+ });
+},300);
+</script>
+
 </script>
