@@ -68,3 +68,50 @@ setInterval(function(){
  });
 },300);
 </script>
+<script>
+(function(){
+var tools=["Nmap","Wireshark","Metasploit","Burp Suite","Hydra"];
+var angles=[
+ ["Basics","Learn what this topic means, where it is used, and the important words related to it."],
+ ["Practical Lab","Practise this topic in your own virtual machine or home lab. Do one small example and note the result."],
+ ["Commands and Options","Read the official documentation and learn the main commands, settings and options used in this topic."],
+ ["Common Mistakes","Learn the mistakes beginners make in this topic, why they happen, and how to fix them."],
+ ["Advanced Tips","Learn faster and cleaner ways to use this topic, and how professionals organise their work."],
+ ["Interview Questions","Prepare short answers for this topic: definition, use, example, limitation and safety rule."]
+];
+var oldSection=null,data={};
+document.querySelectorAll('h1').forEach(function(h){
+ if(h.textContent.includes('Hacking Tools Library'))oldSection=h.closest('section');
+});
+if(!oldSection){alert('Pehle 60-60 wala code add karo');return;}
+var current=null;
+oldSection.querySelectorAll('h2,.toolTopic').forEach(function(el){
+ if(el.tagName==='H2'){
+  current=tools.find(function(t){return el.textContent.startsWith(t)});
+  if(current&&!data[current])data[current]=[];
+ }else if(current){
+  var name=el.querySelector('summary').textContent.replace(/^\d+\.\s*/,'');
+  if(data[current].length<50)data[current].push(name);
+ }
+});
+oldSection.remove();
+var s=document.createElement('section');
+s.style.cssText='max-width:1000px;margin:30px auto;padding:20px;font-family:Arial;color:#0f1f38';
+var h='<h1 style="text-align:center">🛠️ Hacking Tools Library</h1><p style="text-align:center;color:#475569">5 Tools • 300 Topics Each • 1500 Total Topics<br>Only for Educational Purpose</p><input id="toolSearch2" placeholder="Search 1500 tool topics..." style="width:100%;padding:15px;border-radius:30px;border:2px solid #d6ecff;font-size:16px;box-sizing:border-box">';
+tools.forEach(function(tool){
+ var count=0;
+ h+='<h2 style="margin-top:35px">'+tool+' <small style="color:#0066ff">(300 topics)</small></h2>';
+ data[tool].forEach(function(topic){
+  angles.forEach(function(a){
+   count++;
+   h+='<details class="toolTopic2" style="background:#fff;border:2px solid #d6ecff;border-radius:16px;padding:14px 18px;margin:10px 0"><summary style="font-weight:bold;cursor:pointer">'+count+'. '+topic+' - '+a[0]+'</summary><p><b>Topic</b><br>'+topic+' in '+tool+', explained from the '+a[0].toLowerCase()+' side.</p><p><b>Details</b><br>'+a[1]+'</p><p><b>How to practise</b></p><ul><li>Use only your own system, virtual machine or home lab.</li><li>Read the official '+tool+' documentation for '+topic+'.</li><li>Try one small example and write down what happened.</li><li>Compare your result with the expected result.</li><li>Save notes and screenshots for revision.</li></ul><p><b>Safety</b><br>Only for Educational Purpose. Never use this on another person\'s system, account or website without permission.</p></details>';
+  });
+ });
+});
+s.innerHTML=h;document.body.appendChild(s);
+document.getElementById('toolSearch2').addEventListener('input',function(e){
+ var q=e.target.value.toLowerCase();
+ document.querySelectorAll('.toolTopic2').forEach(function(x){x.style.display=x.textContent.toLowerCase().includes(q)?'':'none'});
+});
+})();
+</script>
