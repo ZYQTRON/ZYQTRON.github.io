@@ -1,25 +1,177 @@
-<!-- ZYQTRON LOGIN START -->
-<div id="zqBox" style="position:fixed;top:12px;right:12px;z-index:99999;font-family:Arial,sans-serif">
-  <button id="zqBtn" style="background:#111;color:#fff;border:0;padding:10px 16px;border-radius:20px;font-weight:bold">Login</button>
+<!DOCTYPE html>
+<html><head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZYQTRON - Learn Linux</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#fff;color:#071633}
+.wrap{max-width:480px;margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;padding:12px 14px}
+.logo{font-size:27px;font-weight:900;font-style:italic}.logo span{color:#0066ff}
+.logo small{display:block;font-size:11px;font-style:normal}
+.android{border:2px solid #cfe8ff;background:#eef7ff;border-radius:30px;padding:8px 11px;font-weight:bold;font-size:14px}
+.menu{font-size:26px;border:2px solid #dbeafe;border-radius:12px;padding:1px 11px}
+.hero{background:linear-gradient(#dff2ff,#fff);text-align:center;padding:28px 10px 10px}
+.hero .big{font-size:105px;line-height:1}
+.terminal{background:#071633;color:#4ade80;border-radius:16px;margin:16px;padding:18px;text-align:left;font-family:monospace;font-size:17px;line-height:1.6}
+.login{display:block;margin:20px auto 6px;background:#e30613;color:#fff;border:0;border-radius:40px;padding:15px 58px;font-size:27px;font-weight:bold}
+h1{text-align:center;font-size:46px;line-height:1.05;margin:14px 10px 8px}h1 span{color:#0066ff;font-style:italic}
+.sub{text-align:center;font-size:19px;color:#334155;padding:0 28px;line-height:1.4}.sub b{color:#0066ff}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:20px 16px}
+.card{border:2px solid #dbeafe;background:#f5faff;border-radius:20px;padding:18px 14px;position:relative;cursor:pointer}
+.icon{font-size:46px}.card h3{font-size:20px;margin:10px 0 6px}.card p{color:#475569;margin:0}
+.arrow{position:absolute;right:10px;top:45%;background:#0066ff;color:#fff;border-radius:50%;width:34px;height:34px;text-align:center;line-height:34px;font-weight:bold}
+.features{display:flex;justify-content:space-around;text-align:center;background:#f5faff;border-radius:20px;margin:4px 16px;padding:18px 6px;font-size:13px}
+.features b{display:block;font-size:15px;margin:5px 0}
+footer{text-align:center;padding:24px 10px;font-weight:bold}
+.sec{display:none;padding:10px 16px}
+.sec h2{text-align:center}
+.search{width:100%;padding:14px;border:2px solid #dbeafe;border-radius:14px;font-size:16px;margin-bottom:12px}
+.item{border:2px solid #dbeafe;background:#f5faff;border-radius:16px;padding:14px;margin:10px 0}
+.item b{color:#0066ff;font-size:18px}
+.item code{display:block;background:#071633;color:#4ade80;padding:10px;border-radius:10px;margin-top:8px;font-size:14px;overflow-x:auto}
+.item p{margin:6px 0 0;color:#334155;line-height:1.5}
+</style></head>
+<body><div class="wrap">
+<header><div class="logo"><span>Z</span> ZYQ<span>TRON</span><small>Learn • Practice • Master</small></div>
+<div class="android">🤖 Android Only</div><div class="menu">☰</div></header>
+
+<div class="hero"><div class="big">🐧📱</div>
+<div class="terminal">$ whoami<br>zyqtron<br>$ learn linux<br>Start your journey...</div></div>
+
+<button class="login" id="zqBtn">➜ Login</button>
+<h1>Start Your<br><span>Linux Journey</span></h1>
+<p class="sub">Learn Linux commands and Termux basics with <b>ZYQTRON</b>.</p>
+
+<section class="cards">
+<div class="card" onclick="showSec('tut')"><div class="icon">⬛&gt;_</div><h3>Beginner Tutorials</h3><p>50 Tutorials • Step by step learning</p><div class="arrow">›</div></div>
+<div class="card" onclick="showSec('cmd')"><div class="icon">🐧</div><h3>Linux Basic Commands</h3><p>100 Commands • Master essential commands</p><div class="arrow">›</div></div>
+</section>
+
+<section class="sec" id="cmd">
+<h2>🐧 100 Linux Commands</h2>
+<input class="search" placeholder="🔍 Search a command... like ls" oninput="filterList(this,'cmdList')">
+<div id="cmdList"></div>
+</section>
+
+<section class="sec" id="tut">
+<h2>⬛&gt;_ 50 Beginner Tutorials</h2>
+<input class="search" placeholder="🔍 Search a tutorial... like folder" oninput="filterList(this,'tutList')">
+<div id="tutList"></div>
+</section>
+
+<section class="features">
+<div>🛡️<b>Android Focused</b>Only Android Phones</div>
+<div>⚡<b>Fast Learning</b>Learn Quickly</div>
+<div>🚀<b>Build Your Skills</b>Be a Pro</div>
+</section>
+<footer>© 2026 ZYQTRON | Learn Linux. Grow Stronger. 💙</footer>
 </div>
 
 <div id="zqModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:100000;align-items:center;justify-content:center;font-family:Arial,sans-serif">
   <div style="background:#fff;width:85%;max-width:340px;padding:22px;border-radius:16px;text-align:center">
     <h2 style="margin:0 0 15px">ZYQTRON Login</h2>
     <button id="zqGoogle" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ccc;background:#fff;font-weight:bold">Continue with Google</button>
-    <p style="color:#888">— ya —</p>
+    <p style="color:#888">— or —</p>
     <input id="zqEmail" type="email" placeholder="Email" style="width:100%;box-sizing:border-box;padding:12px;margin:5px 0;border:1px solid #ccc;border-radius:10px">
-    <input id="zqPass" type="password" placeholder="Password (kam se kam 6 akshar)" style="width:100%;box-sizing:border-box;padding:12px;margin:5px 0;border:1px solid #ccc;border-radius:10px">
-    <button id="zqEmailBtn" style="width:100%;padding:12px;margin-top:8px;border:0;border-radius:10px;background:#111;color:#fff;font-weight:bold">Login / Naya Account Banao</button>
+    <input id="zqPass" type="password" placeholder="Password (at least 6 characters)" style="width:100%;box-sizing:border-box;padding:12px;margin:5px 0;border:1px solid #ccc;border-radius:10px">
+    <button id="zqEmailBtn" style="width:100%;padding:12px;margin-top:8px;border:0;border-radius:10px;background:#e30613;color:#fff;font-weight:bold">Login / Create Account</button>
     <p id="zqMsg" style="font-size:13px;color:#c00;min-height:16px"></p>
-    <button id="zqClose" style="background:none;border:0;color:#666">Band karo</button>
+    <button id="zqClose" style="background:none;border:0;color:#666">Close</button>
   </div>
 </div>
 
+<script>
+const commands=[
+"pwd|Show your current folder|pwd","ls|List files in a folder|ls -la","cd|Change folder|cd Documents","mkdir|Create a new folder|mkdir my-folder","touch|Create an empty file|touch note.txt","cp|Copy a file|cp note.txt copy.txt","mv|Move or rename a file|mv note.txt new.txt","rm|Delete a file, be careful|rm note.txt","rmdir|Delete an empty folder|rmdir my-folder","cat|Read a file|cat note.txt",
+"echo|Print text on screen|echo Hello","clear|Clear the screen|clear","history|See your old commands|history","whoami|Show your username|whoami","hostname|Show device name|hostname","date|Show date and time|date","cal|Show calendar|cal","uname|Show system information|uname -a","uptime|How long the system is running|uptime","man|Open the manual of a command|man ls",
+"help|Get help for a command|ls --help","head|First lines of a file|head note.txt","tail|Last lines of a file|tail note.txt","less|Read a big file slowly|less note.txt","more|Read a file page by page|more note.txt","wc|Count lines and words|wc note.txt","sort|Sort lines in order|sort note.txt","uniq|Remove repeated lines|uniq note.txt","cut|Cut a part of a line|cut -d' ' -f1 note.txt","grep|Search a word in a file|grep hello note.txt",
+"find|Find files|find . -name '*.txt'","locate|Find files fast|locate note.txt","which|Where a command lives|which python","whereis|Location of a command|whereis ls","file|Check file type|file note.txt","stat|Full details of a file|stat note.txt","diff|Difference between two files|diff a.txt b.txt","tee|Show on screen and save to file|echo hi | tee note.txt","tr|Change characters|echo abc | tr a-z A-Z","sed|Replace text|sed 's/old/new/' note.txt",
+"awk|Work with columns|awk '{print $1}' note.txt","chmod|Change permissions|chmod +x script.sh","chown|Change file owner|chown user note.txt","ln|Create a shortcut link|ln -s note.txt link.txt","tar|Pack or unpack a folder|tar -czf backup.tar.gz folder","zip|Create a zip file|zip file.zip note.txt","unzip|Extract a zip file|unzip file.zip","gzip|Compress a file|gzip note.txt","gunzip|Decompress a file|gunzip note.txt.gz","df|Check free storage|df -h",
+"du|Check folder size|du -sh folder","free|Check free RAM|free -h","top|See running processes live|top","ps|List running processes|ps aux","kill|Stop a process|kill 1234","jobs|Background jobs|jobs","bg|Run a job in background|bg","fg|Bring background job to front|fg","nohup|Keep running after closing|nohup python app.py &","watch|Repeat a command again and again|watch date",
+"ping|Check internet connection|ping google.com","curl|Get data from a website|curl example.com","wget|Download a file|wget https://example.com/file.zip","ip|Show IP address|ip addr","ss|Show open connections|ss -tuln","netstat|Show network connections|netstat -tuln","ssh|Login to another computer|ssh user@192.168.1.1","scp|Copy file from another computer|scp user@host:file.txt .","rsync|Sync two folders|rsync -av folder/ backup/","dig|Find IP of a website|dig google.com",
+"nslookup|Find IP from a name|nslookup google.com","traceroute|See the route to a website|traceroute google.com","apt|Install packages on Linux|apt update","pkg|Install packages on Termux|pkg install python","pip|Install Python packages|pip install requests","python|Run Python|python --version","nano|Easy text editor|nano note.txt","vi|Classic text editor|vi note.txt","vim|Powerful text editor|vim note.txt","git|Track your code|git status",
+"id|Show your user ID|id","groups|Show your groups|groups","useradd|Add a new user|useradd rahul","passwd|Change password|passwd","sudo|Run as admin|sudo apt update","su|Switch user|su -","env|See system settings|env","export|Create a new setting|export NAME=ZYQTRON","alias|Create a short name for a command|alias ll='ls -la'","unalias|Remove an alias|unalias ll",
+"source|Apply settings instantly|source ~/.bashrc","exit|Close the terminal|exit","reboot|Restart the system|reboot","shutdown|Shut down the system|shutdown now","systemctl|Start or stop services|systemctl status ssh","service|Old way to control services|service ssh status","journalctl|Read system logs|journalctl -xe","dmesg|Kernel messages|dmesg | tail","lsblk|See disks and partitions|lsblk","sleep|Wait for some seconds|sleep 5"
+];
+const tutorials=[
+"What is Termux|Termux is a Linux terminal on your phone. The Play Store version is old, install it from F-Droid.|pkg update",
+"Your First Command|Open the terminal and type whoami. It shows your username.|whoami",
+"Update Termux|First update, then upgrade. Both are important.|pkg update && pkg upgrade",
+"Give Storage Permission|You need permission to see your phone files.|termux-setup-storage",
+"Where Am I|pwd tells you which folder you are in.|pwd",
+"Look Inside a Folder|ls shows files, ls -la also shows hidden files.|ls -la",
+"Enter a Folder|Type cd and the folder name. cd .. goes back.|cd Documents",
+"Create a Folder|mkdir creates a new folder.|mkdir practice",
+"Create a File|touch creates a new empty file.|touch note.txt",
+"Write in a File|Use echo with > to write in a file.|echo Hello > note.txt",
+"Read a File|cat shows what is inside a file.|cat note.txt",
+"Add More Lines|>> adds below, it does not erase old text.|echo Second line >> note.txt",
+"Copy a File|cp old new, both files will stay.|cp note.txt copy.txt",
+"Rename a File|mv changes the name of a file.|mv copy.txt new.txt",
+"Move to Another Folder|Type mv file folder/ to move it.|mv new.txt practice/",
+"Delete a File Carefully|A file deleted with rm does not come back. Check with ls first.|rm new.txt",
+"Delete a Folder|Empty folder with rmdir, full folder with rm -r.|rm -r practice",
+"See Hidden Files|Files starting with a dot are hidden.|ls -a",
+"Go Back Home|Just type cd and you reach the home folder.|cd",
+"Clear the Screen|When the screen is full, use clear.|clear",
+"Old Commands|Press the up arrow or type history.|history",
+"Install a Package|pkg install and the package name. This installs Python.|pkg install python",
+"Check Python|If a version number comes, Python is installed.|python --version",
+"Learn Nano Editor|Open with nano, write, Ctrl+O to save, Ctrl+X to exit.|nano note.txt",
+"Make Your First Script|A script is a file full of commands. Use .sh at the end.|nano hello.sh",
+"Run a Script|First give permission, then run it.|chmod +x hello.sh && ./hello.sh",
+"Understand Permissions|r means read, w means write, x means run. See them with ls -l.|ls -l",
+"What is chmod 755|Owner can do everything, others can read and run.|chmod 755 hello.sh",
+"Make a Variable|Store something in a name, take it out with $.|NAME=ZYQTRON; echo $NAME",
+"Ask the User|read takes an answer from the user.|read name; echo Hello $name",
+"Use a Condition|if makes a decision, yes or no.|if [ 5 -gt 3 ]; then echo Bigger; fi",
+"Run a Loop|A for loop repeats the same work again and again.|for i in 1 2 3; do echo $i; done",
+"Counting Loop|seq counts from 1 to 10.|for i in $(seq 1 10); do echo $i; done",
+"Search a Word in a File|grep word file, the matching line comes out.|grep Hello note.txt",
+"Find a File|find searches by file name.|find . -name '*.txt'",
+"Make a Zip|Pack many files into one zip.|zip backup.zip note.txt",
+"Open a Zip|unzip brings everything out.|unzip backup.zip",
+"Tar Backup|tar makes a backup of a full folder.|tar -czf backup.tar.gz practice",
+"Download a File|Give wget a link and it downloads.|wget https://example.com/file.zip",
+"Get Website Data|curl brings the code of a web page.|curl example.com",
+"Check Internet|If ping replies, your internet is working.|ping -c 3 google.com",
+"See Your IP|In ip addr, look at the inet line.|ip addr",
+"Understand Pipe|Give the answer of one command to another. That is the magic of |.|ls | grep txt",
+"Count Lines|wc -l counts the lines in a file.|wc -l note.txt",
+"RAM and Storage|free shows RAM, df shows storage.|free -h; df -h",
+"Running Processes|ps shows what is running right now.|ps aux",
+"Stop a Process|Take the number from ps, stop it with kill.|kill 1234",
+"Start with Git|git clone downloads code from 【entity-GitHub¦canonical_name=GitHub】.|git clone https://github.com/user/repo.git",
+"Make an Alias|A short name for a long command.|alias ll='ls -la'",
+"Practice Project|Make a folder, make 3 files, zip them, show with ls. This is your first project.|mkdir project && cd project"
+];
+function render(id,data){
+  document.getElementById(id).innerHTML=data.map(function(x,i){
+    var p=x.split("|");
+    return '<div class="item"><b>'+(i+1)+'. '+p[0]+'</b><p>'+p[1]+'</p><code>$ '+p[2]+'</code></div>';
+  }).join("");
+}
+render("cmdList",commands);
+render("tutList",tutorials);
+function showSec(id){
+  document.getElementById("cmd").style.display="none";
+  document.getElementById("tut").style.display="none";
+  var s=document.getElementById(id);
+  s.style.display="block";
+  s.scrollIntoView({behavior:"smooth"});
+}
+function filterList(input,id){
+  var q=input.value.toLowerCase();
+  var items=document.getElementById(id).children;
+  for(var i=0;i<items.length;i++){
+    items[i].style.display=items[i].textContent.toLowerCase().includes(q)?"block":"none";
+  }
+}
+if(/iPhone|iPad|iPod/.test(navigator.userAgent)){document.body.innerHTML='<h1 style="text-align:center;margin-top:120px">❌ Only for Android</h1>'}
+</script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-
 const firebaseConfig = {
   apiKey: "AIzaSyDBgAbEz4V7GkGm6HZ_eaoTvWTkcBhxipQ",
   authDomain: "zyqtron.firebaseapp.com",
@@ -29,40 +181,35 @@ const firebaseConfig = {
   appId: "1:637164866422:web:eecc4fd8919f8361614857",
   measurementId: "G-77361ZQWXV"
 };
-
 const auth = getAuth(initializeApp(firebaseConfig));
 const modal = document.getElementById("zqModal");
 const btn = document.getElementById("zqBtn");
 const msg = document.getElementById("zqMsg");
 let user = null;
-
 btn.onclick = () => {
-  if (user) { if (confirm("Logout karna hai bhai?")) signOut(auth); }
+  if (user) { if (confirm("Do you want to logout?")) signOut(auth); }
   else { modal.style.display = "flex"; }
 };
 document.getElementById("zqClose").onclick = () => modal.style.display = "none";
-
 document.getElementById("zqGoogle").onclick = async () => {
-  msg.textContent = "Ruko bhai...";
+  msg.textContent = "Please wait...";
   try { await signInWithPopup(auth, new GoogleAuthProvider()); modal.style.display = "none"; }
   catch (e) { msg.textContent = e.code; }
 };
-
 document.getElementById("zqEmailBtn").onclick = async () => {
   const email = document.getElementById("zqEmail").value.trim();
   const pass = document.getElementById("zqPass").value;
-  if (!email || pass.length < 6) { msg.textContent = "Email aur 6 akshar ka password daalo"; return; }
-  msg.textContent = "Ruko bhai...";
+  if (!email || pass.length < 6) { msg.textContent = "Enter email and a 6 character password"; return; }
+  msg.textContent = "Please wait...";
   try { await signInWithEmailAndPassword(auth, email, pass); modal.style.display = "none"; }
   catch (e) {
     try { await createUserWithEmailAndPassword(auth, email, pass); modal.style.display = "none"; }
     catch (e2) { msg.textContent = e2.code; }
   }
 };
-
 onAuthStateChanged(auth, (u) => {
   user = u;
-  btn.textContent = u ? ("👋 " + (u.displayName || u.email)) : "Login";
+  btn.textContent = u ? ("👋 " + (u.displayName || u.email)) : "➜ Login";
 });
 </script>
-<!-- ZYQTRON LOGIN END -->
+</body></html>
