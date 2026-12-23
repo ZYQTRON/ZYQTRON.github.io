@@ -201,3 +201,22 @@ setInterval(function(){
  document.body.style.overflow='auto';
 },300);
 </script>
+<script>
+setInterval(function(){
+ var old=document.getElementById('zqFinalGate');
+ if(sessionStorage.getItem('zqAgree')==='1'&&localStorage.getItem('zqLoggedIn')==='1'){
+  if(old)old.remove();
+  return;
+ }
+ if(old)return;
+ var g=document.createElement('div');
+ g.id='zqFinalGate';
+ g.style.cssText='position:fixed;inset:0;background:#eaf6ff;z-index:99999999;display:flex;align-items:center;justify-content:center;padding:20px;font-family:Arial';
+ if(localStorage.getItem('zqLoggedIn')!=='1'){
+  g.innerHTML='<div style="background:#fff;border-radius:24px;padding:30px;text-align:center;max-width:420px"><h1>ZYQTRON</h1><h2>🔐 Login Required</h2><p>Pehle login karo, phir tools khulenge.</p><button onclick="location.href=\'index.html?x=8888\'" style="background:#e50914;color:#fff;border:0;padding:15px 35px;border-radius:30px;font-size:18px;font-weight:bold">➜ Login Now</button><p>Powered by Aditya</p></div>';
+ }else{
+  g.innerHTML='<div style="background:#fff;border-radius:24px;padding:30px;text-align:center;max-width:420px"><h1>⚠️ Warning</h1><p><b>Only for Educational Purpose</b></p><p>Ye content sirf seekhne ke liye hai. Koi illegal kaam mat karna.</p><button onclick="sessionStorage.setItem(\'zqAgree\',\'1\');document.getElementById(\'zqFinalGate\').remove()" style="background:#16a34a;color:#fff;border:0;padding:14px 28px;border-radius:30px;font-size:17px;font-weight:bold;margin:6px">I Agree</button><button onclick="location.href=\'index.html?x=8888\'" style="background:#e50914;color:#fff;border:0;padding:14px 28px;border-radius:30px;font-size:17px;font-weight:bold;margin:6px">Decline</button><p>Powered by Aditya</p></div>';
+ }
+ document.body.appendChild(g);
+},300);
+</script>
