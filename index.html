@@ -285,3 +285,38 @@ Powered by Aditya | Represented by Aditya
 <a href="learn.html" style="text-decoration:none;background:#eef7ff;border:2px solid #d6ecff;border-radius:24px;padding:22px;color:#0f1f38"><h3>🔒 Web Security</h3><p>100 Topics • Website ko safe rakho</p><b style="color:#0066ff">Open ›</b></a>
 <a href="learn.html" style="text-decoration:none;background:#eef7ff;border:2px solid #d6ecff;border-radius:24px;padding:22px;color:#0f1f38"><h3>🔑 Password Security</h3><p>100 Topics • Account safe rakho</p><b style="color:#0066ff">Open ›</b></a>
 </div></div>
+<script>
+window.zqLogged=false;window.zqWarned=false;
+var zqOldShow=window.showSec;
+function zqGate(next){
+ var d=document.createElement('div');
+ d.style.cssText='position:fixed;inset:0;background:#eef7ff;z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;font-family:Arial;text-align:center;color:#0f1f38';
+ var warn=window.zqLogged;
+ d.innerHTML='<div style="position:absolute;top:18px;right:20px;color:#0066ff;font-weight:bold;cursor:pointer" onclick="alert(\'Privacy Policy: ZYQTRON sirf login ke liye tumhara naam aur email use karta hai. Tumhara password hum nahi dekh sakte.\')">Privacy Policy</div><div style="background:#fff;border:2px solid #d6ecff;border-radius:24px;padding:28px;max-width:420px;width:100%"><h1 style="letter-spacing:2px">ZYQTRON<br>LOGIN PAGE</h1><h2>'+(warn?'⚠️ WARNING':'🔒 Login Required')+'</h2><p style="color:#334155">'+(warn?'<b>Only for Educational Purpose</b><br><br>Ye content sirf seekhne aur apne system/lab ki security samajhne ke liye hai. Bina permission kisi dusre ke system par use karna galat aur illegal hai.':'Bina login kiye Beginner Tutorials aur Linux Commands nahi milenge.')+'</p><button id="zqGateBtn" style="background:'+(warn?'#0066ff':'#e30613')+';color:#fff;border:0;padding:14px 34px;border-radius:30px;font-size:17px;font-weight:bold">'+(warn?'I Agree, Open Karo':'➜ Login Now')+'</button><p style="color:#475569;font-weight:bold;margin-top:18px">Powered by Aditya</p></div>';
+ document.body.appendChild(d);
+ document.getElementById('zqGateBtn').onclick=function(){
+  if(warn){window.zqWarned=true;d.remove();if(next)next();}
+  else{d.remove();document.getElementById('zqBtn').click();}
+ };
+}
+window.showSec=function(id){
+ if(!window.zqLogged){zqGate();return;}
+ if(!window.zqWarned){zqGate(function(){zqOldShow(id)});return;}
+ zqOldShow(id);
+};
+document.addEventListener('input',function(e){
+ if(e.target.id=='mainSearch'&&!window.zqLogged){
+  e.target.value='';var r=document.getElementById('mainResults');if(r)r.innerHTML='';
+  if(!document.getElementById('zqGateBtn'))zqGate();
+ }
+},true);
+</script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+const auth=getAuth(initializeApp({apiKey:"AIzaSyDBgAbEz4V7GkGm6HZ_eaoTvWTkcBhXipQ",authDomain:"zyqtron.firebaseapp.com",projectId:"zyqtron",storageBucket:"zyqtron.firebasestorage.app",messagingSenderId:"637164866422",appId:"1:637164866422:web:eecc4fd8919f8361614857"},"zqGateApp"));
+onAuthStateChanged(auth,function(u){
+ window.zqLogged=!!u;
+ if(!u){['cmd','tut'].forEach(function(id){var s=document.getElementById(id);if(s)s.style.display='none'});}
+});
+</script>
