@@ -213,3 +213,44 @@ onAuthStateChanged(auth, (u) => {
 });
 </script>
 </body></html>
+<script>
+(function(){
+  var g=document.getElementById("zqGoogle");
+  g.innerHTML=[STRIPPED 744 bytes];
+  var f=document.createElement("button");
+  f.id="zqForgot"; f.textContent="Forgot Password?";
+  f.style.cssText="background:none;border:0;color:#0066ff;font-weight:bold;margin-top:10px;cursor:pointer";
+  document.getElementById("zqEmailBtn").after(f);
+  var box=document.createElement("div");
+  box.style.cssText="padding:6px 16px 0";
+  box.innerHTML='<input id="mainSearch" placeholder="🔍 Search commands & tutorials... like ls, folder" style="width:100%;padding:15px;border:2px solid #dbeafe;border-radius:30px;font-size:16px"><div id="mainResults"></div>';
+  document.querySelector(".sub").after(box);
+  document.getElementById("mainSearch").addEventListener("input",function(){
+    var q=this.value.toLowerCase().trim(), out="";
+    if(q.length<2){document.getElementById("mainResults").innerHTML="";return;}
+    commands.forEach(function(x){ if(x.toLowerCase().includes(q)){ var p=x.split("|"); out+='<div class="item"><b>🐧 '+p[0]+'</b><p>'+p[1]+'</p><code>$ '+p[2]+'</code></div>'; }});
+    tutorials.forEach(function(x){ if(x.toLowerCase().includes(q)){ var p=x.split("|"); out+='<div class="item"><b>⬛&gt;_ '+p[0]+'</b><p>'+p[1]+'</p><code>$ '+p[2]+'</code></div>'; }});
+    document.getElementById("mainResults").innerHTML=out||'<p style="text-align:center;color:#888">Nothing found. Try: ls, folder, python</p>';
+  });
+})();
+</script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+const app2 = initializeApp({
+  apiKey: "AIzaSyDBgAbEz4V7GkGm6HZ_eaoTvWTkcBhxipQ",
+  authDomain: "zyqtron.firebaseapp.com",
+  projectId: "zyqtron",
+  storageBucket: "zyqtron.firebasestorage.app",
+  messagingSenderId: "637164866422",
+  appId: "1:637164866422:web:eecc4fd8919f8361614857"
+},"zq2");
+document.getElementById("zqForgot").onclick = async () => {
+  const email = document.getElementById("zqEmail").value.trim();
+  const msg = document.getElementById("zqMsg");
+  if (!email) { msg.textContent = "First write your email above"; return; }
+  msg.textContent = "Please wait...";
+  try { await sendPasswordResetEmail(getAuth(app2), email); msg.textContent = "Reset link sent to your email ✅"; }
+  catch (e) { msg.textContent = e.code; }
+};
+</script>
