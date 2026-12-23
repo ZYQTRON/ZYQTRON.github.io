@@ -1,51 +1,68 @@
-<!DOCTYPE html>
-<html><head>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ZYQTRON - Learn Linux</title>
-<style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#fff;color:#071633}
-.wrap{max-width:480px;margin:auto}
-header{display:flex;align-items:center;justify-content:space-between;padding:12px 14px}
-.logo{font-size:27px;font-weight:900;font-style:italic}.logo span{color:#0066ff}
-.logo small{display:block;font-size:11px;font-style:normal}
-.android{border:2px solid #cfe8ff;background:#eef7ff;border-radius:30px;padding:8px 11px;font-weight:bold;font-size:14px}
-.menu{font-size:26px;border:2px solid #dbeafe;border-radius:12px;padding:1px 11px}
-.hero{background:linear-gradient(#dff2ff,#fff);text-align:center;padding:28px 10px 10px}
-.hero .big{font-size:105px;line-height:1}
-.terminal{background:#071633;color:#4ade80;border-radius:16px;margin:16px;padding:18px;text-align:left;font-family:monospace;font-size:17px;line-height:1.6}
-.login{display:block;margin:20px auto 6px;background:#e30613;color:#fff;border:0;border-radius:40px;padding:15px 58px;font-size:27px;font-weight:bold}
-h1{text-align:center;font-size:46px;line-height:1.05;margin:14px 10px 8px}h1 span{color:#0066ff;font-style:italic}
-.sub{text-align:center;font-size:19px;color:#334155;padding:0 28px;line-height:1.4}.sub b{color:#0066ff}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:20px 16px}
-.card{border:2px solid #dbeafe;background:#f5faff;border-radius:20px;padding:18px 14px;position:relative}
-.icon{font-size:46px}.card h3{font-size:20px;margin:10px 0 6px}.card p{color:#475569;margin:0}
-.arrow{position:absolute;right:10px;top:45%;background:#0066ff;color:#fff;border-radius:50%;width:34px;height:34px;text-align:center;line-height:34px;font-weight:bold}
-.features{display:flex;justify-content:space-around;text-align:center;background:#f5faff;border-radius:20px;margin:4px 16px;padding:18px 6px;font-size:13px}
-.features b{display:block;font-size:15px;margin:5px 0}
-footer{text-align:center;padding:24px 10px;font-weight:bold}
-</style></head>
-<body><div class="wrap">
-<header><div class="logo"><span>Z</span> ZYQ<span>TRON</span><small>Learn • Practice • Master</small></div>
-<div class="android">🤖 Android Only</div><div class="menu">☰</div></header>
-
-<div class="hero"><div class="big">🐧📱</div>
-<div class="terminal">$ whoami<br>zyqtron<br>$ learn linux<br>Start your journey...</div></div>
-
-<button class="login" onclick="alert('Login feature jald aa raha hai bhai 😎')">➜ Login</button>
-<h1>Start Your<br><span>Linux Journey</span></h1>
-<p class="sub">Learn Linux commands and Termux basics with <b>ZYQTRON</b>.</p>
-
-<section class="cards">
-<div class="card"><div class="icon">⬛&gt;_</div><h3>Beginner Tutorials</h3><p>Step by step learning</p><div class="arrow">›</div></div>
-<div class="card"><div class="icon">🐧</div><h3>Linux Basic Commands</h3><p>Master essential commands</p><div class="arrow">›</div></div>
-</section>
-
-<section class="features">
-<div>🛡️<b>Android Focused</b>Only Android Phones</div>
-<div>⚡<b>Fast Learning</b>Learn Quickly</div>
-<div>🚀<b>Build Your Skills</b>Be a Pro</div>
-</section>
-<footer>© 2026 ZYQTRON | Learn Linux. Grow Stronger. 💙</footer>
+<!-- ZYQTRON LOGIN START -->
+<div id="zqBox" style="position:fixed;top:12px;right:12px;z-index:99999;font-family:Arial,sans-serif">
+  <button id="zqBtn" style="background:#111;color:#fff;border:0;padding:10px 16px;border-radius:20px;font-weight:bold">Login</button>
 </div>
-<script>if(/iPhone|iPad|iPod/.test(navigator.userAgent)){document.body.innerHTML='<h1 style="text-align:center;margin-top:120px">❌ Only for Android</h1>'}</script>
-</body></html>
+
+<div id="zqModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:100000;align-items:center;justify-content:center;font-family:Arial,sans-serif">
+  <div style="background:#fff;width:85%;max-width:340px;padding:22px;border-radius:16px;text-align:center">
+    <h2 style="margin:0 0 15px">ZYQTRON Login</h2>
+    <button id="zqGoogle" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ccc;background:#fff;font-weight:bold">Continue with Google</button>
+    <p style="color:#888">— ya —</p>
+    <input id="zqEmail" type="email" placeholder="Email" style="width:100%;box-sizing:border-box;padding:12px;margin:5px 0;border:1px solid #ccc;border-radius:10px">
+    <input id="zqPass" type="password" placeholder="Password (kam se kam 6 akshar)" style="width:100%;box-sizing:border-box;padding:12px;margin:5px 0;border:1px solid #ccc;border-radius:10px">
+    <button id="zqEmailBtn" style="width:100%;padding:12px;margin-top:8px;border:0;border-radius:10px;background:#111;color:#fff;font-weight:bold">Login / Naya Account Banao</button>
+    <p id="zqMsg" style="font-size:13px;color:#c00;min-height:16px"></p>
+    <button id="zqClose" style="background:none;border:0;color:#666">Band karo</button>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDBgAbEz4V7GkGm6HZ_eaoTvWTkcBhxipQ",
+  authDomain: "zyqtron.firebaseapp.com",
+  projectId: "zyqtron",
+  storageBucket: "zyqtron.firebasestorage.app",
+  messagingSenderId: "637164866422",
+  appId: "1:637164866422:web:eecc4fd8919f8361614857",
+  measurementId: "G-77361ZQWXV"
+};
+
+const auth = getAuth(initializeApp(firebaseConfig));
+const modal = document.getElementById("zqModal");
+const btn = document.getElementById("zqBtn");
+const msg = document.getElementById("zqMsg");
+let user = null;
+
+btn.onclick = () => {
+  if (user) { if (confirm("Logout karna hai bhai?")) signOut(auth); }
+  else { modal.style.display = "flex"; }
+};
+document.getElementById("zqClose").onclick = () => modal.style.display = "none";
+
+document.getElementById("zqGoogle").onclick = async () => {
+  msg.textContent = "Ruko bhai...";
+  try { await signInWithPopup(auth, new GoogleAuthProvider()); modal.style.display = "none"; }
+  catch (e) { msg.textContent = e.code; }
+};
+
+document.getElementById("zqEmailBtn").onclick = async () => {
+  const email = document.getElementById("zqEmail").value.trim();
+  const pass = document.getElementById("zqPass").value;
+  if (!email || pass.length < 6) { msg.textContent = "Email aur 6 akshar ka password daalo"; return; }
+  msg.textContent = "Ruko bhai...";
+  try { await signInWithEmailAndPassword(auth, email, pass); modal.style.display = "none"; }
+  catch (e) {
+    try { await createUserWithEmailAndPassword(auth, email, pass); modal.style.display = "none"; }
+    catch (e2) { msg.textContent = e2.code; }
+  }
+};
+
+onAuthStateChanged(auth, (u) => {
+  user = u;
+  btn.textContent = u ? ("👋 " + (u.displayName || u.email)) : "Login";
+});
+</script>
+<!-- ZYQTRON LOGIN END -->
