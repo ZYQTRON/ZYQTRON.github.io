@@ -131,3 +131,18 @@ setInterval(function(){
  if(logged&&window.zqLock)zqLock.style.display='none';
 },500);
 </script>
+<style>
+#zqLock{display:none!important}
+body{overflow:auto!important}
+</style>
+<script>
+setInterval(function(){
+ document.querySelectorAll('#zqLock').forEach(function(e){e.remove()});
+ document.querySelectorAll('div').forEach(function(e){
+  if(e.children.length<5&&e.textContent.includes('Login Required')&&e.textContent.includes('No commands or topics')){
+   e.remove();
+  }
+ });
+ document.body.style.overflow='auto';
+},100);
+</script>
