@@ -26,3 +26,22 @@ onAuthStateChanged(auth,function(u){
  }
 });
 </script>
+<script>
+setInterval(function(){
+ if(!window.zqLock)return;
+ zqLock.style.color='#0f1f38';
+ var box=zqLock.firstElementChild; if(!box)return;
+ box.style.color='#0f1f38'; box.style.width='100%';
+ if(!document.getElementById('zqHead')){
+  var h=document.createElement('div');h.id='zqHead';
+  h.innerHTML='<div style="position:absolute;top:18px;right:20px;color:#0066ff;font-weight:bold;cursor:pointer" onclick="alert(\'Privacy Policy: ZYQTRON sirf login ke liye tumhara naam aur email use karta hai. Tumhara password hum nahi dekh sakte.\')">Privacy Policy</div><h1 style="color:#0f1f38;letter-spacing:2px">ZYQTRON<br>LOGIN PAGE</h1><p style="color:#475569">Linux seekho, step by step</p>';
+  box.prepend(h);
+  var f=document.createElement('p');f.id='zqFoot';f.textContent='Powered by Aditya';
+  f.style.cssText='color:#475569;font-weight:bold;margin-top:18px';box.appendChild(f);
+ }
+ var b=document.getElementById('zqBtn');
+ if(b&&b.textContent.includes('Login Karo'))b.textContent='➜ Login Now';
+ var t=document.getElementById('zqTitle'),x=document.getElementById('zqText');
+ if(t)t.style.color='#0f1f38'; if(x)x.style.color='#334155';
+},300);
+</script>
