@@ -254,3 +254,22 @@ document.getElementById("zqForgot").onclick = async () => {
   catch (e) { msg.textContent = e.code; }
 };
 </script>
+<script>
+var gBtn=document.getElementById("zqGoogle");
+gBtn.innerHTML='<img src="https://www.google.com/favicon.ico" style="width:22px;height:22px;vertical-align:-5px;margin-right:10px">Continue with Google';
+var fBtn=document.createElement("button");
+fBtn.textContent="Forgot Password?";
+fBtn.style.cssText="width:100%;padding:10px;margin-top:10px;border:0;background:none;color:#000;font-weight:bold;font-size:15px";
+document.getElementById("zqEmailBtn").after(fBtn);
+fBtn.onclick=async function(){
+  var email=document.getElementById("zqEmail").value.trim();
+  var msg=document.getElementById("zqMsg");
+  if(!email){msg.style.color="#c00";msg.textContent="Pehle upar apna Email likho";return;}
+  msg.style.color="#333";msg.textContent="Please wait...";
+  try{
+    var r=await fetch("https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode?key=AIzaSyDBgAbEz4V7GkGm6HZ_eaoTvWTkcBhxipQ",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({requestType:"PASSWORD_RESET",email:email})});
+    if(r.ok){msg.style.color="green";msg.textContent="Password badalne ka link email pe bhej diya ✅";}
+    else{msg.style.color="#c00";msg.textContent="Email galat hai ya account nahi hai";}
+  }catch(e){msg.style.color="#c00";msg.textContent="Internet check karo";}
+};
+</script>
