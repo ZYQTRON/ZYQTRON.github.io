@@ -116,3 +116,18 @@ document.getElementById('toolSearch2').addEventListener('input',function(e){
 });
 })();
 </script>
+<script>
+document.addEventListener('click',function(e){
+ if(e.target.closest('details,summary')){
+  e.stopPropagation();
+ }
+},true);
+setInterval(function(){
+ var logged=false;
+ for(var i=0;i<localStorage.length;i++){
+  var k=localStorage.key(i).toLowerCase();
+  if(k.includes('firebase')||k.includes('user')||k.includes('login')||k.includes('auth'))logged=true;
+ }
+ if(logged&&window.zqLock)zqLock.style.display='none';
+},500);
+</script>
