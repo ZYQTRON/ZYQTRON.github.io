@@ -140,7 +140,34 @@ setInterval(function(){
  document.querySelectorAll('#zqLock').forEach(function(e){e.remove()});
  document.querySelectorAll('div').forEach(function(e){
   if(e.children.length<5&&e.textContent.includes('Login Required')&&e.textContent.includes('No commands or topics')){
-   e.remove();
+   e.remove();<script>
+(function(){
+function loggedIn(){
+ for(var i=0;i<localStorage.length;i++){
+  var k=localStorage.key(i).toLowerCase();
+  if(k.includes('firebase')||k.includes('auth')||k.includes('user')||k.includes('login'))return true;
+ }
+ for(var j=0;j<sessionStorage.length;j++){
+  var s=sessionStorage.key(j).toLowerCase();
+  if(s.includes('firebase')||s.includes('auth')||s.includes('user')||s.includes('login'))return true;
+ }
+ return false;
+}
+var gate=document.createElement('div');
+gate.style.cssText='position:fixed;inset:0;background:#eaf6ff;z-index:999999;display:flex;align-items:center;justify-content:center;padding:20px;font-family:Arial';
+if(!loggedIn()){
+ gate.innerHTML='<div style="background:#fff;border-radius:24px;padding:30px;text-align:center;max-width:420px"><h1>ZYQTRON</h1><h2>🔐 Login Required</h2><p>Pehle login karo, phir tools khulenge.</p><button onclick="location.href=\'index.html\'" style="background:#e50914;color:#fff;border:0;padding:15px 35px;border-radius:30px;font-size:18px;font-weight:bold">➜ Login Now</button><p>Powered by Aditya</p></div>';
+ document.body.appendChild(gate);
+}else if(sessionStorage.getItem('zqAgree')!=='1'){
+ gate.innerHTML='<div style="background:#fff;border-radius:24px;padding:30px;text-align:center;max-width:420px"><h1>⚠️ Warning</h1><p><b>Only for Educational Purpose</b></p><p>This content is only for learning and understanding security. Do not use it for any illegal activity.</p><button id="zqAgreeBtn" style="background:#16a34a;color:#fff;border:0;padding:14px 28px;border-radius:30px;font-size:17px;font-weight:bold;margin:6px">I Agree</button><button onclick="location.href=\'index.html\'" style="background:#e50914;color:#fff;border:0;padding:14px 28px;border-radius:30px;font-size:17px;font-weight:bold;margin:6px">Decline</button><p>Powered by Aditya</p></div>';
+ document.body.appendChild(gate);
+ document.getElementById('zqAgreeBtn').onclick=function(){
+  sessionStorage.setItem('zqAgree','1');
+  gate.remove();
+ };
+}
+})();
+</script>
   }
  });
  document.body.style.overflow='auto';
