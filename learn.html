@@ -184,3 +184,20 @@ setTimeout(function(){
  document.body.appendChild(d);
 },1000);
 </script>
+<script>
+setInterval(function(){
+ document.querySelectorAll('body *').forEach(function(e){
+  if(e.id==='zqLock')return;
+  if(e.textContent&&e.textContent.includes('Login Keys Check')&&e.children.length<4){e.remove();return;}
+  e.style.visibility='visible';
+  e.style.opacity='1';
+  if(e.style.display==='none'&&!e.textContent.includes('Login Required')){
+   e.style.display='';
+  }
+ });
+ document.body.style.display='block';
+ document.body.style.visibility='visible';
+ document.body.style.opacity='1';
+ document.body.style.overflow='auto';
+},300);
+</script>
