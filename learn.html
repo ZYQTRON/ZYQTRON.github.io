@@ -20,4 +20,28 @@ document.getElementById('zqX').textContent='No commands or topics are visible wi
 var b=document.getElementById('zqB');b.style.display='inline-block';
 b.onclick=function(){location.href='index.html'};}
 });
+</script> <script>
+// 100 x 5 = 500 topics per section, total 2500
+var PARTS=["Basics","How it Works","Lab Practice","Common Mistakes","Safety & Defence"];
+DATA.forEach(function(s){
+  var all=[];
+  s.items.forEach(function(t){
+    PARTS.forEach(function(p){ all.push(t+" - "+p); });
+  });
+  s.items=all;
+});
+document.querySelectorAll('#cards .card p').forEach(function(p){
+  p.textContent='500 Topics';
+});
+// Checking Login par atke to 4 second me Login button dikhao
+setTimeout(function(){
+  var g=document.getElementById('gate');
+  if(g){
+    document.getElementById('gt').textContent='Login Required';
+    document.getElementById('gx').textContent='No commands or topics are visible without login.';
+    var b=document.getElementById('gb');
+    b.style.display='inline-block';
+    b.onclick=function(){location.href='index.html'};
+  }
+},4000);
 </script>
