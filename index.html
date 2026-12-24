@@ -1,340 +1,187 @@
-<!DOCTYPE html>
-<html><head>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ZYQTRON - Learn Linux</title>
+<title>ZYQTRON - Learn Linux, Step by Step</title>
+<meta name="description" content="ZYQTRON - Learn Linux and Cyber Security step by step. 5 Sections, 2500 Topics, Only for Educational Purpose.">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#fff;color:#071633}
-.wrap{max-width:480px;margin:auto}
-header{display:flex;align-items:center;justify-content:space-between;padding:12px 14px}
-.logo{font-size:27px;font-weight:900;font-style:italic}.logo span{color:#0066ff}
-.logo small{display:block;font-size:11px;font-style:normal}
-.android{border:2px solid #cfe8ff;background:#eef7ff;border-radius:30px;padding:8px 11px;font-weight:bold;font-size:14px}
-.menu{font-size:26px;border:2px solid #dbeafe;border-radius:12px;padding:1px 11px}
-.hero{background:linear-gradient(#dff2ff,#fff);text-align:center;padding:28px 10px 10px}
-.hero .big{font-size:105px;line-height:1}
-.terminal{background:#071633;color:#4ade80;border-radius:16px;margin:16px;padding:18px;text-align:left;font-family:monospace;font-size:17px;line-height:1.6}
-.login{display:block;margin:20px auto 6px;background:#e30613;color:#fff;border:0;border-radius:40px;padding:15px 58px;font-size:27px;font-weight:bold}
-h1{text-align:center;font-size:46px;line-height:1.05;margin:14px 10px 8px}h1 span{color:#0066ff;font-style:italic}
-.sub{text-align:center;font-size:19px;color:#334155;padding:0 28px;line-height:1.4}.sub b{color:#0066ff}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:20px 16px}
-.card{border:2px solid #dbeafe;background:#f5faff;border-radius:20px;padding:18px 14px;position:relative;cursor:pointer}
-.icon{font-size:46px}.card h3{font-size:20px;margin:10px 0 6px}.card p{color:#475569;margin:0}
-.arrow{position:absolute;right:10px;top:45%;background:#0066ff;color:#fff;border-radius:50%;width:34px;height:34px;text-align:center;line-height:34px;font-weight:bold}
-.features{display:flex;justify-content:space-around;text-align:center;background:#f5faff;border-radius:20px;margin:4px 16px;padding:18px 6px;font-size:13px}
-.features b{display:block;font-size:15px;margin:5px 0}
-footer{text-align:center;padding:24px 10px;font-weight:bold}
-.sec{display:none;padding:10px 16px}
-.sec h2{text-align:center}
-.search{width:100%;padding:14px;border:2px solid #dbeafe;border-radius:14px;font-size:16px;margin-bottom:12px}
-.item{border:2px solid #dbeafe;background:#f5faff;border-radius:16px;padding:14px;margin:10px 0}
-.item b{color:#0066ff;font-size:18px}
-.item code{display:block;background:#071633;color:#4ade80;padding:10px;border-radius:10px;margin-top:8px;font-size:14px;overflow-x:auto}
-.item p{margin:6px 0 0;color:#334155;line-height:1.5}
-</style></head>
-<body><div class="wrap">
-<header><div class="logo"><span>Z</span> ZYQ<span>TRON</span><small>Learn • Practice • Master</small></div>
-<div class="android">🤖 Android Only</div><div class="menu">☰</div></header>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4faff;color:#0f1f38}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:#fff;position:sticky;top:0;box-shadow:0 2px 10px rgba(0,0,0,.06);z-index:50}
+.logo{font-size:24px;font-weight:bold;letter-spacing:3px}
+.logo span{color:#0066ff}
+#loginBtn{background:#e30613;color:#fff;border:0;padding:12px 26px;border-radius:30px;font-size:16px;font-weight:bold;cursor:pointer}
+#loginBtn.logged{background:#0066ff}
+.hero{text-align:center;padding:50px 20px 30px}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;max-width:1000px;margin:20px auto;padding:0 20px}
+.feature{background:#eef7ff;border-radius:20px;padding:22px;text-align:center}
+.feature .icon{font-size:30px}
+.feature b{display:block;margin:8px 0}
+.feature span{color:#475569}
+.library{max-width:1000px;margin:40px auto;padding:0 20px;text-align:center}
+.library h2{font-size:36px}
+.library>p{color:#475569;font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:26px;text-align:left}
+.card{background:#eaf4ff;border:2px solid #d6ecff;border-radius:24px;padding:28px}
+.card h3{font-size:26px;margin:0 0 14px}
+.card p{color:#334155;font-size:17px;line-height:1.5}
+.open{color:#0066ff;font-weight:bold;font-size:19px;cursor:pointer;background:none;border:0;padding:0}
+footer{text-align:center;padding:36px 20px;line-height:1.9}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;padding:20px;z-index:999999}
+.box{background:#fff;border-radius:28px;padding:34px 28px;max-width:460px;width:100%;text-align:center}
+.box h2{font-size:32px;margin:6px 0 24px}
+.box input{width:100%;padding:17px;margin:8px 0;border:1px solid #ccc;border-radius:14px;font-size:17px}
+.btn{width:100%;padding:15px;border:0;border-radius:30px;font-size:17px;font-weight:bold;cursor:pointer;margin-top:10px}
+.red{background:#e30613;color:#fff}
+.blue{background:#0066ff;color:#fff}
+#msg{color:#e30613;min-height:20px}
+.small{color:#0066ff;cursor:pointer;font-weight:bold}
+.warn{font-size:24px;color:#f59e0b;font-weight:bold}
+</style>
+</head>
+<body>
 
-<div class="hero"><div class="big">🐧📱</div>
-<div class="terminal">$ whoami<br>zyqtron<br>$ learn linux<br>Start your journey...</div></div>
+<header>
+<div><div class="logo"><i style="color:#0066ff">Z</i> ZYQ<span>TRON</span></div><small>Learn • Practice • Master</small></div>
+<div style="background:#eef7ff;border-radius:30px;padding:10px 16px;font-weight:bold">🤖 Android Only</div>
+<button id="loginBtn" onclick="showLogin()">Login</button>
+</header>
 
-<button class="login" id="zqBtn">➜ Login</button>
-<h1>Start Your<br><span>Linux Journey</span></h1>
-<p class="sub">Learn Linux commands and Termux basics with <b>ZYQTRON</b>.</p>
-
-<section class="cards">
-<div class="card" onclick="showSec('tut')"><div class="icon">⬛&gt;_</div><h3>Beginner Tutorials</h3><p>50 Tutorials • Step by step learning</p><div class="arrow">›</div></div>
-<div class="card" onclick="showSec('cmd')"><div class="icon">🐧</div><h3>Linux Basic Commands</h3><p>100 Commands • Master essential commands</p><div class="arrow">›</div></div>
-</section>
-
-<section class="sec" id="cmd">
-<h2>🐧 100 Linux Commands</h2>
-<input class="search" placeholder="🔍 Search a command... like ls" oninput="filterList(this,'cmdList')">
-<div id="cmdList"></div>
-</section>
-
-<section class="sec" id="tut">
-<h2>⬛&gt;_ 50 Beginner Tutorials</h2>
-<input class="search" placeholder="🔍 Search a tutorial... like folder" oninput="filterList(this,'tutList')">
-<div id="tutList"></div>
+<section class="hero">
+<div style="font-size:90px">🐧 📱</div>
+<p style="font-size:24px">Learn Linux commands and Termux basics with <b style="color:#0066ff">ZYQTRON</b>.</p>
 </section>
 
 <section class="features">
-<div>🛡️<b>Android Focused</b>Only Android Phones</div>
-<div>⚡<b>Fast Learning</b>Learn Quickly</div>
-<div>🚀<b>Build Your Skills</b>Be a Pro</div>
+<div class="feature"><div class="icon">🛡️</div><b>Android Focused</b><span>Only Android Phones</span></div>
+<div class="feature"><div class="icon">⚡</div><b>Fast Learning</b><span>Learn Quickly</span></div>
+<div class="feature"><div class="icon">🚀</div><b>Build Your Skills</b><span>Be a Pro</span></div>
 </section>
-<footer>© 2026 ZYQTRON | Learn Linux. Grow Stronger. 💙</footer>
-</div>
 
-<div id="zqModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:100000;align-items:center;justify-content:center;font-family:Arial,sans-serif">
-  <div style="background:#fff;width:85%;max-width:340px;padding:22px;border-radius:16px;text-align:center">
-    <h2 style="margin:0 0 15px">ZYQTRON Login</h2>
-    <button id="zqGoogle" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ccc;background:#fff;font-weight:bold">Continue with Google</button>
-    <p style="color:#888">— or —</p>
-    <input id="zqEmail" type="email" placeholder="Email" style="width:100%;box-sizing:border-box;padding:12px;margin:5px 0;border:1px solid #ccc;border-radius:10px">
-    <input id="zqPass" type="password" placeholder="Password (at least 6 characters)" style="width:100%;box-sizing:border-box;padding:12px;margin:5px 0;border:1px solid #ccc;border-radius:10px">
-    <button id="zqEmailBtn" style="width:100%;padding:12px;margin-top:8px;border:0;border-radius:10px;background:#e30613;color:#fff;font-weight:bold">Login / Create Account</button>
-    <p id="zqMsg" style="font-size:13px;color:#c00;min-height:16px"></p>
-    <button id="zqClose" style="background:none;border:0;color:#666">Close</button>
-  </div>
-</div>
+<section class="library">
+<h2>Cyber Security Library</h2>
+<p>5 Sections • 2500 Topics • Only for Educational Purpose</p>
+<div class="grid" id="cards"></div>
+</section>
 
-<script>
-const commands=[
-"pwd|Show your current folder|pwd","ls|List files in a folder|ls -la","cd|Change folder|cd Documents","mkdir|Create a new folder|mkdir my-folder","touch|Create an empty file|touch note.txt","cp|Copy a file|cp note.txt copy.txt","mv|Move or rename a file|mv note.txt new.txt","rm|Delete a file, be careful|rm note.txt","rmdir|Delete an empty folder|rmdir my-folder","cat|Read a file|cat note.txt",
-"echo|Print text on screen|echo Hello","clear|Clear the screen|clear","history|See your old commands|history","whoami|Show your username|whoami","hostname|Show device name|hostname","date|Show date and time|date","cal|Show calendar|cal","uname|Show system information|uname -a","uptime|How long the system is running|uptime","man|Open the manual of a command|man ls",
-"help|Get help for a command|ls --help","head|First lines of a file|head note.txt","tail|Last lines of a file|tail note.txt","less|Read a big file slowly|less note.txt","more|Read a file page by page|more note.txt","wc|Count lines and words|wc note.txt","sort|Sort lines in order|sort note.txt","uniq|Remove repeated lines|uniq note.txt","cut|Cut a part of a line|cut -d' ' -f1 note.txt","grep|Search a word in a file|grep hello note.txt",
-"find|Find files|find . -name '*.txt'","locate|Find files fast|locate note.txt","which|Where a command lives|which python","whereis|Location of a command|whereis ls","file|Check file type|file note.txt","stat|Full details of a file|stat note.txt","diff|Difference between two files|diff a.txt b.txt","tee|Show on screen and save to file|echo hi | tee note.txt","tr|Change characters|echo abc | tr a-z A-Z","sed|Replace text|sed 's/old/new/' note.txt",
-"awk|Work with columns|awk '{print $1}' note.txt","chmod|Change permissions|chmod +x script.sh","chown|Change file owner|chown user note.txt","ln|Create a shortcut link|ln -s note.txt link.txt","tar|Pack or unpack a folder|tar -czf backup.tar.gz folder","zip|Create a zip file|zip file.zip note.txt","unzip|Extract a zip file|unzip file.zip","gzip|Compress a file|gzip note.txt","gunzip|Decompress a file|gunzip note.txt.gz","df|Check free storage|df -h",
-"du|Check folder size|du -sh folder","free|Check free RAM|free -h","top|See running processes live|top","ps|List running processes|ps aux","kill|Stop a process|kill 1234","jobs|Background jobs|jobs","bg|Run a job in background|bg","fg|Bring background job to front|fg","nohup|Keep running after closing|nohup python app.py &","watch|Repeat a command again and again|watch date",
-"ping|Check internet connection|ping google.com","curl|Get data from a website|curl example.com","wget|Download a file|wget https://example.com/file.zip","ip|Show IP address|ip addr","ss|Show open connections|ss -tuln","netstat|Show network connections|netstat -tuln","ssh|Login to another computer|ssh user@192.168.1.1","scp|Copy file from another computer|scp user@host:file.txt .","rsync|Sync two folders|rsync -av folder/ backup/","dig|Find IP of a website|dig google.com",
-"nslookup|Find IP from a name|nslookup google.com","traceroute|See the route to a website|traceroute google.com","apt|Install packages on Linux|apt update","pkg|Install packages on Termux|pkg install python","pip|Install Python packages|pip install requests","python|Run Python|python --version","nano|Easy text editor|nano note.txt","vi|Classic text editor|vi note.txt","vim|Powerful text editor|vim note.txt","git|Track your code|git status",
-"id|Show your user ID|id","groups|Show your groups|groups","useradd|Add a new user|useradd rahul","passwd|Change password|passwd","sudo|Run as admin|sudo apt update","su|Switch user|su -","env|See system settings|env","export|Create a new setting|export NAME=ZYQTRON","alias|Create a short name for a command|alias ll='ls -la'","unalias|Remove an alias|unalias ll",
-"source|Apply settings instantly|source ~/.bashrc","exit|Close the terminal|exit","reboot|Restart the system|reboot","shutdown|Shut down the system|shutdown now","systemctl|Start or stop services|systemctl status ssh","service|Old way to control services|service ssh status","journalctl|Read system logs|journalctl -xe","dmesg|Kernel messages|dmesg | tail","lsblk|See disks and partitions|lsblk","sleep|Wait for some seconds|sleep 5"
-];
-const tutorials=[
-"What is Termux|Termux is a Linux terminal on your phone. The Play Store version is old, install it from F-Droid.|pkg update",
-"Your First Command|Open the terminal and type whoami. It shows your username.|whoami",
-"Update Termux|First update, then upgrade. Both are important.|pkg update && pkg upgrade",
-"Give Storage Permission|You need permission to see your phone files.|termux-setup-storage",
-"Where Am I|pwd tells you which folder you are in.|pwd",
-"Look Inside a Folder|ls shows files, ls -la also shows hidden files.|ls -la",
-"Enter a Folder|Type cd and the folder name. cd .. goes back.|cd Documents",
-"Create a Folder|mkdir creates a new folder.|mkdir practice",
-"Create a File|touch creates a new empty file.|touch note.txt",
-"Write in a File|Use echo with > to write in a file.|echo Hello > note.txt",
-"Read a File|cat shows what is inside a file.|cat note.txt",
-"Add More Lines|>> adds below, it does not erase old text.|echo Second line >> note.txt",
-"Copy a File|cp old new, both files will stay.|cp note.txt copy.txt",
-"Rename a File|mv changes the name of a file.|mv copy.txt new.txt",
-"Move to Another Folder|Type mv file folder/ to move it.|mv new.txt practice/",
-"Delete a File Carefully|A file deleted with rm does not come back. Check with ls first.|rm new.txt",
-"Delete a Folder|Empty folder with rmdir, full folder with rm -r.|rm -r practice",
-"See Hidden Files|Files starting with a dot are hidden.|ls -a",
-"Go Back Home|Just type cd and you reach the home folder.|cd",
-"Clear the Screen|When the screen is full, use clear.|clear",
-"Old Commands|Press the up arrow or type history.|history",
-"Install a Package|pkg install and the package name. This installs Python.|pkg install python",
-"Check Python|If a version number comes, Python is installed.|python --version",
-"Learn Nano Editor|Open with nano, write, Ctrl+O to save, Ctrl+X to exit.|nano note.txt",
-"Make Your First Script|A script is a file full of commands. Use .sh at the end.|nano hello.sh",
-"Run a Script|First give permission, then run it.|chmod +x hello.sh && ./hello.sh",
-"Understand Permissions|r means read, w means write, x means run. See them with ls -l.|ls -l",
-"What is chmod 755|Owner can do everything, others can read and run.|chmod 755 hello.sh",
-"Make a Variable|Store something in a name, take it out with $.|NAME=ZYQTRON; echo $NAME",
-"Ask the User|read takes an answer from the user.|read name; echo Hello $name",
-"Use a Condition|if makes a decision, yes or no.|if [ 5 -gt 3 ]; then echo Bigger; fi",
-"Run a Loop|A for loop repeats the same work again and again.|for i in 1 2 3; do echo $i; done",
-"Counting Loop|seq counts from 1 to 10.|for i in $(seq 1 10); do echo $i; done",
-"Search a Word in a File|grep word file, the matching line comes out.|grep Hello note.txt",
-"Find a File|find searches by file name.|find . -name '*.txt'",
-"Make a Zip|Pack many files into one zip.|zip backup.zip note.txt",
-"Open a Zip|unzip brings everything out.|unzip backup.zip",
-"Tar Backup|tar makes a backup of a full folder.|tar -czf backup.tar.gz practice",
-"Download a File|Give wget a link and it downloads.|wget https://example.com/file.zip",
-"Get Website Data|curl brings the code of a web page.|curl example.com",
-"Check Internet|If ping replies, your internet is working.|ping -c 3 google.com",
-"See Your IP|In ip addr, look at the inet line.|ip addr",
-"Understand Pipe|Give the answer of one command to another. That is the magic of |.|ls | grep txt",
-"Count Lines|wc -l counts the lines in a file.|wc -l note.txt",
-"RAM and Storage|free shows RAM, df shows storage.|free -h; df -h",
-"Running Processes|ps shows what is running right now.|ps aux",
-"Stop a Process|Take the number from ps, stop it with kill.|kill 1234",
-"Start with Git|git clone downloads code from 【entity-GitHub¦canonical_name=GitHub】.|git clone https://github.com/user/repo.git",
-"Make an Alias|A short name for a long command.|alias ll='ls -la'",
-"Practice Project|Make a folder, make 3 files, zip them, show with ls. This is your first project.|mkdir project && cd project"
-];
-function render(id,data){
-  document.getElementById(id).innerHTML=data.map(function(x,i){
-    var p=x.split("|");
-    return '<div class="item"><b>'+(i+1)+'. '+p[0]+'</b><p>'+p[1]+'</p><code>$ '+p[2]+'</code></div>';
-  }).join("");
-}
-render("cmdList",commands);
-render("tutList",tutorials);
-function showSec(id){
-  document.getElementById("cmd").style.display="none";
-  document.getElementById("tut").style.display="none";
-  var s=document.getElementById(id);
-  s.style.display="block";
-  s.scrollIntoView({behavior:"smooth"});
-}
-function filterList(input,id){
-  var q=input.value.toLowerCase();
-  var items=document.getElementById(id).children;
-  for(var i=0;i<items.length;i++){
-    items[i].style.display=items[i].textContent.toLowerCase().includes(q)?"block":"none";
-  }
-}
-if(/iPhone|iPad|iPod/.test(navigator.userAgent)){document.body.innerHTML='<h1 style="text-align:center;margin-top:120px">❌ Only for Android</h1>'}
-</script>
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-const firebaseConfig = {
-  apiKey: "AIzaSyDBgAbEz4V7GkGm6HZ_eaoTvWTkcBhxipQ",
-  authDomain: "zyqtron.firebaseapp.com",
-  projectId: "zyqtron",
-  storageBucket: "zyqtron.firebasestorage.app",
-  messagingSenderId: "637164866422",
-  appId: "1:637164866422:web:eecc4fd8919f8361614857",
-  measurementId: "G-77361ZQWXV"
-};
-const auth = getAuth(initializeApp(firebaseConfig));
-const modal = document.getElementById("zqModal");
-const btn = document.getElementById("zqBtn");
-const msg = document.getElementById("zqMsg");
-let user = null;
-btn.onclick = () => {
-  if (user) { if (confirm("Do you want to logout?")) signOut(auth); }
-  else { modal.style.display = "flex"; }
-};
-document.getElementById("zqClose").onclick = () => modal.style.display = "none";
-document.getElementById("zqGoogle").onclick = async () => {
-  msg.textContent = "Please wait...";
-  try { await signInWithPopup(auth, new GoogleAuthProvider()); modal.style.display = "none"; }
-  catch (e) { msg.textContent = e.code; }
-};
-document.getElementById("zqEmailBtn").onclick = async () => {
-  const email = document.getElementById("zqEmail").value.trim();
-  const pass = document.getElementById("zqPass").value;
-  if (!email || pass.length < 6) { msg.textContent = "Enter email and a 6 character password"; return; }
-  msg.textContent = "Please wait...";
-  try { await signInWithEmailAndPassword(auth, email, pass); modal.style.display = "none"; }
-  catch (e) {
-    try { await createUserWithEmailAndPassword(auth, email, pass); modal.style.display = "none"; }
-    catch (e2) { msg.textContent = e2.code; }
-  }
-};
-onAuthStateChanged(auth, (u) => {
-  user = u;
-  btn.textContent = u ? ("👋 " + (u.displayName || u.email)) : "➜ Login";
-});
-</script>
-</body></html>
-<script>
-(function(){
-  var g=document.getElementById("zqGoogle");
-  g.innerHTML=[STRIPPED 744 bytes];
-  var f=document.createElement("button");
-  f.id="zqForgot"; f.textContent="Forgot Password?";
-  f.style.cssText="background:none;border:0;color:#0066ff;font-weight:bold;margin-top:10px;cursor:pointer";
-  document.getElementById("zqEmailBtn").after(f);
-  var box=document.createElement("div");
-  box.style.cssText="padding:6px 16px 0";
-  box.innerHTML='<input id="mainSearch" placeholder="🔍 Search commands & tutorials... like ls, folder" style="width:100%;padding:15px;border:2px solid #dbeafe;border-radius:30px;font-size:16px"><div id="mainResults"></div>';
-  document.querySelector(".sub").after(box);
-  document.getElementById("mainSearch").addEventListener("input",function(){
-    var q=this.value.toLowerCase().trim(), out="";
-    if(q.length<2){document.getElementById("mainResults").innerHTML="";return;}
-    commands.forEach(function(x){ if(x.toLowerCase().includes(q)){ var p=x.split("|"); out+='<div class="item"><b>🐧 '+p[0]+'</b><p>'+p[1]+'</p><code>$ '+p[2]+'</code></div>'; }});
-    tutorials.forEach(function(x){ if(x.toLowerCase().includes(q)){ var p=x.split("|"); out+='<div class="item"><b>⬛&gt;_ '+p[0]+'</b><p>'+p[1]+'</p><code>$ '+p[2]+'</code></div>'; }});
-    document.getElementById("mainResults").innerHTML=out||'<p style="text-align:center;color:#888">Nothing found. Try: ls, folder, python</p>';
-  });
-})();
-</script>
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import { getAuth, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-const app2 = initializeApp({
-  apiKey: "AIzaSyDBgAbEz4V7GkGm6HZ_eaoTvWTkcBhxipQ",
-  authDomain: "zyqtron.firebaseapp.com",
-  projectId: "zyqtron",
-  storageBucket: "zyqtron.firebasestorage.app",
-  messagingSenderId: "637164866422",
-  appId: "1:637164866422:web:eecc4fd8919f8361614857"
-},"zq2");
-document.getElementById("zqForgot").onclick = async () => {
-  const email = document.getElementById("zqEmail").value.trim();
-  const msg = document.getElementById("zqMsg");
-  if (!email) { msg.textContent = "First write your email above"; return; }
-  msg.textContent = "Please wait...";
-  try { await sendPasswordResetEmail(getAuth(app2), email); msg.textContent = "Reset link sent to your email ✅"; }
-  catch (e) { msg.textContent = e.code; }
-};
-</script>
-<script>
-var gBtn=document.getElementById("zqGoogle");
-gBtn.innerHTML='<img src="https://www.google.com/favicon.ico" style="width:22px;height:22px;vertical-align:-5px;margin-right:10px">Continue with Google';
-var fBtn=document.createElement("button");
-fBtn.textContent="Forgot Password?";
-fBtn.style.cssText="width:100%;padding:10px;margin-top:10px;border:0;background:none;color:#000;font-weight:bold;font-size:15px";
-document.getElementById("zqEmailBtn").after(fBtn);
-fBtn.onclick=async function(){
-  var email=document.getElementById("zqEmail").value.trim();
-  var msg=document.getElementById("zqMsg");
-  if(!email){msg.style.color="#c00";msg.textContent="Pehle upar apna Email likho";return;}
-  msg.style.color="#333";msg.textContent="Please wait...";
-  try{
-    var r=await fetch("https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode?key=AIzaSyDBgAbEz4V7GkGm6HZ_eaoTvWTkcBhxipQ",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({requestType:"PASSWORD_RESET",email:email})});
-    if(r.ok){msg.style.color="green";msg.textContent="Password badalne ka link email pe bhej diya ✅";}
-    else{msg.style.color="#c00";msg.textContent="Email galat hai ya account nahi hai";}
-  }catch(e){msg.style.color="#c00";msg.textContent="Internet check karo";}
-};
-</script><div style="text-align:center;padding:6px 10px 26px;color:#0b1b33;font-weight:bold;font-size:15px;line-height:1.7">
+<footer>
+<b>© 2026 ZYQTRON | Learn Linux. Grow Stronger. 💙</b><br>
 Launched on 23 December 2026<br>
-Powered by Aditya | Represented by Aditya
-</div><div style="max-width:1000px;margin:30px auto;padding:0 16px;font-family:Arial">
-<h2 style="text-align:center;color:#0f1f38">Cyber Security Library</h2>
-<p style="text-align:center;color:#475569">5 Sections • 500 Topics • Only for Educational Purpose</p>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
-<a href="learn.html" style="text-decoration:none;background:#eef7ff;border:2px solid #d6ecff;border-radius:24px;padding:22px;color:#0f1f38"><h3>🐧 Linux Commands Library</h3><p>100 Commands • Step by step learning</p><b style="color:#0066ff">Open ›</b></a>
-<a href="learn.html" style="text-decoration:none;background:#eef7ff;border:2px solid #d6ecff;border-radius:24px;padding:22px;color:#0f1f38"><h3>🛠️ Kali Linux Tools</h3><p>100 Tools • Legal aur defensive use</p><b style="color:#0066ff">Open ›</b></a>
-<a href="learn.html" style="text-decoration:none;background:#eef7ff;border:2px solid #d6ecff;border-radius:24px;padding:22px;color:#0f1f38"><h3>🌐 Network Security</h3><p>100 Topics • Network ko samjho</p><b style="color:#0066ff">Open ›</b></a>
-<a href="learn.html" style="text-decoration:none;background:#eef7ff;border:2px solid #d6ecff;border-radius:24px;padding:22px;color:#0f1f38"><h3>🔒 Web Security</h3><p>100 Topics • Website ko safe rakho</p><b style="color:#0066ff">Open ›</b></a>
-<a href="learn.html" style="text-decoration:none;background:#eef7ff;border:2px solid #d6ecff;border-radius:24px;padding:22px;color:#0f1f38"><h3>🔑 Password Security</h3><p>100 Topics • Account safe rakho</p><b style="color:#0066ff">Open ›</b></a>
+Powered by Aditya | Represented by Aditya<br>
+<span class="small" onclick="alert('Privacy Policy: ZYQTRON uses your name and email only for login. We cannot see your password.')">Privacy Policy</span>
+</footer>
+
+<div class="modal" id="loginModal"><div class="box">
+<h2>ZYQTRON Login</h2>
+<button class="btn" id="googleBtn" style="background:#fff;border:1px solid #ccc;font-size:18px;color:#111;border-radius:14px;padding:17px"><svg width="24" height="24" viewBox="0 0 48 48" style="vertical-align:-5px;margin-right:12px"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>Continue with Google</button>
+<p style="color:#888">— or —</p>
+<input id="email" type="email" placeholder="Email">
+<input id="pass" type="password" placeholder="Password (at least 6 characters)">
+<p id="msg"></p>
+<button class="btn red" id="doLogin">Login / Create Account</button>
+<p><b id="forgot" style="cursor:pointer">Forgot Password?</b></p>
+<div style="display:flex;justify-content:space-between;margin-top:44px">
+<span class="small" onclick="alert('Privacy Policy: ZYQTRON uses your name and email only for login. We cannot see your password.')">Privacy Policy</span>
+<span style="color:#666;cursor:pointer" onclick="closeModal('loginModal')">Close</span>
+</div>
 </div></div>
+
+<div class="modal" id="disModal"><div class="box">
+<div class="warn">⚠️ WARNING</div>
+<h2>Only for Educational Purpose</h2>
+<p>This content is only for learning and understanding the security of your own system or lab. Using it on another person's system, account or website without permission is wrong and illegal.</p>
+<button class="btn blue" id="agreeBtn">I Agree, Continue</button>
+<button class="btn red" onclick="closeModal('disModal')">Decline</button>
+</div></div>
+
 <script>
-window.zqLogged=false;window.zqWarned=false;
-var zqOldShow=window.showSec;
-function zqGate(next){
- var d=document.createElement('div');
- d.style.cssText='position:fixed;inset:0;background:#eef7ff;z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;font-family:Arial;text-align:center;color:#0f1f38';
- var warn=window.zqLogged;
- d.innerHTML='<div style="position:absolute;top:18px;right:20px;color:#0066ff;font-weight:bold;cursor:pointer" onclick="alert(\'Privacy Policy: ZYQTRON sirf login ke liye tumhara naam aur email use karta hai. Tumhara password hum nahi dekh sakte.\')">Privacy Policy</div><div style="background:#fff;border:2px solid #d6ecff;border-radius:24px;padding:28px;max-width:420px;width:100%"><h1 style="letter-spacing:2px">ZYQTRON<br>LOGIN PAGE</h1><h2>'+(warn?'⚠️ WARNING':'🔒 Login Required')+'</h2><p style="color:#334155">'+(warn?'<b>Only for Educational Purpose</b><br><br>Ye content sirf seekhne aur apne system/lab ki security samajhne ke liye hai. Bina permission kisi dusre ke system par use karna galat aur illegal hai.':'Bina login kiye Beginner Tutorials aur Linux Commands nahi milenge.')+'</p><button id="zqGateBtn" style="background:'+(warn?'#0066ff':'#e30613')+';color:#fff;border:0;padding:14px 34px;border-radius:30px;font-size:17px;font-weight:bold">'+(warn?'I Agree, Open Karo':'➜ Login Now')+'</button><p style="color:#475569;font-weight:bold;margin-top:18px">Powered by Aditya</p></div>';
- document.body.appendChild(d);
- document.getElementById('zqGateBtn').onclick=function(){
-  if(warn){window.zqWarned=true;d.remove();if(next)next();}
-  else{d.remove();document.getElementById('zqBtn').click();}
- };
-}
-window.showSec=function(id){
- if(!window.zqLogged){zqGate();return;}
- if(!window.zqWarned){zqGate(function(){zqOldShow(id)});return;}
- zqOldShow(id);
-};
-document.addEventListener('input',function(e){
- if(e.target.id=='mainSearch'&&!window.zqLogged){
-  e.target.value='';var r=document.getElementById('mainResults');if(r)r.innerHTML='';
-  if(!document.getElementById('zqGateBtn'))zqGate();
- }
-},true);
-</script>
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-const auth=getAuth(initializeApp({apiKey:"AIzaSyDBgAbEz4V7GkGm6HZ_eaoTvWTkcBhXipQ",authDomain:"zyqtron.firebaseapp.com",projectId:"zyqtron",storageBucket:"zyqtron.firebasestorage.app",messagingSenderId:"637164866422",appId:"1:637164866422:web:eecc4fd8919f8361614857"},"zqGateApp"));
-onAuthStateChanged(auth,function(u){
- window.zqLogged=!!u;
- if(!u){['cmd','tut'].forEach(function(id){var s=document.getElementById(id);if(s)s.style.display='none'});}
+var SECTIONS=[
+["🐧 Linux Commands Library","500 Topics • Step by step learning"],
+["🛠️ Kali Linux Tools","500 Topics • Legal aur defensive use"],
+["🌐 Network Security","500 Topics • Network ko samjho"],
+["🔐 Web Security","500 Topics • Website ko safe rakho"],
+["🔑 Password Security","500 Topics • Account ko surakshit rakho"]];
+var cards=document.getElementById('cards');
+SECTIONS.forEach(function(s,i){
+cards.innerHTML+='<div class="card"><h3>'+s[0]+'</h3><p>'+s[1]+'</p><button class="open" onclick="openSection('+i+')">Open ›</button></div>';
 });
+var pendingSection=-1;
+function closeModal(id){document.getElementById(id).style.display='none'}
+function showLogin(){
+if(window.zqUser){if(confirm('Logout karna hai?'))window.zqLogout();}
+else{document.getElementById('loginModal').style.display='flex'}
+}
+function openSection(i){
+pendingSection=i;
+if(!window.zqUser){
+document.getElementById('msg').textContent='Pehle login karo, phir topics khulenge.';
+document.getElementById('loginModal').style.display='flex';
+}else{
+document.getElementById('disModal').style.display='flex';
+}
+}
+document.getElementById('agreeBtn').onclick=function(){
+location.href='learn.html?section='+pendingSection;
+};
 </script>
-<script>
-setInterval(function(){
- var t=document.body.innerText;
- if(t.includes('👋')){
-  localStorage.setItem('zqLoggedIn','1');
- }else if(t.includes('Login')||t.includes('Sign In')){
-  localStorage.removeItem('zqLoggedIn');
- }
-},500);
+
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import{getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,GoogleAuthProvider,signInWithPopup,sendPasswordResetEmail}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+const auth=getAuth(initializeApp({apiKey:"AIzaSyDBgAbEz4V7GkGm6HZ_eaoTvWTkcBhXipQ",authDomain:"zyqtron.firebaseapp.com",projectId:"zyqtron",storageBucket:"zyqtron.firebasestorage.app",messagingSenderId:"637164866422",appId:"1:637164866422:web:eecc4fd8919f8361614857"}));
+
+onAuthStateChanged(auth,function(u){
+window.zqUser=u;
+var b=document.getElementById('loginBtn');
+if(u){
+b.textContent='👤 '+(u.email||'Logged In');
+b.classList.add('logged');
+document.getElementById('loginModal').style.display='none';
+if(pendingSection>=0){document.getElementById('disModal').style.display='flex'}
+}else{
+b.textContent='Login';
+b.classList.remove('logged');
+}
+});
+window.zqLogout=function(){signOut(auth)};
+
+document.getElementById('googleBtn').onclick=async function(){
+var m=document.getElementById('msg');
+m.textContent='Please wait...';
+try{await signInWithPopup(auth,new GoogleAuthProvider())}
+catch(err){m.textContent=err.message.replace('Firebase: ','')}
+};
+
+document.getElementById('forgot').onclick=async function(){
+var e=document.getElementById('email').value.trim(),m=document.getElementById('msg');
+if(!e){m.textContent='Pehle upar apna Email bharo.';return}
+try{
+await sendPasswordResetEmail(auth,e);
+m.style.color='green';
+m.textContent='Password reset email bhej diya, inbox check karo.';
+}catch(err){m.textContent=err.message.replace('Firebase: ','')}
+};
+
+document.getElementById('doLogin').onclick=async function(){
+var e=document.getElementById('email').value.trim();
+var p=document.getElementById('pass').value;
+var m=document.getElementById('msg');
+if(!e||!p){m.textContent='Email aur password dono bharo.';return}
+if(p.length<6){m.textContent='Password kam se kam 6 characters ka rakho.';return}
+m.style.color='#e30613';
+m.textContent='Please wait...';
+try{await signInWithEmailAndPassword(auth,e,p)}
+catch(err){
+try{await createUserWithEmailAndPassword(auth,e,p)}
+catch(err2){
+m.textContent=(err2.code=='auth/email-already-in-use')
+?'Password galat hai. Forgot Password dabao.'
+:err2.message.replace('Firebase: ','');
+}
+}
+};
 </script>
-<script>
-setInterval(function(){
- var t=document.body.innerText;
- if(t.includes('🖐')||t.includes('👋')){
-  localStorage.setItem('zqLoggedIn','1');
- }
-},500);
-</script>
+
+</body>
+</html>
