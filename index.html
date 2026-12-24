@@ -129,7 +129,7 @@ location.href='learn.html?section='+pendingSection;
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import{getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,GoogleAuthProvider,signInWithPopup,sendPasswordResetEmail}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-const auth=getAuth(initializeApp({apiKey:"AIzaSyDBgAbEz4V7GkGm6HZ_eaoTvWTkcBhXipQ",authDomain:"zyqtron.firebaseapp.com",projectId:"zyqtron",storageBucket:"zyqtron.firebasestorage.app",messagingSenderId:"637164866422",appId:"1:637164866422:web:eecc4fd8919f8361614857"}));
+const auth=getAuth(initializeApp({apiKey:"AIzaSyDBgAbEz4V7GkGm6HZ_eaoTvWTkcBhxipQ",authDomain:"zyqtron.firebaseapp.com",projectId:"zyqtron",storageBucket:"zyqtron.firebasestorage.app",messagingSenderId:"637164866422",appId:"1:637164866422:web:eecc4fd8919f8361614857"}));
 
 onAuthStateChanged(auth,function(u){
 window.zqUser=u;
